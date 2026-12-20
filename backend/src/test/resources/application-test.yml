@@ -1,11 +1,10 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:suite;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
-    username: sa
-    password: ""
-  jpa:
-    hibernate:
-      ddl-auto: create-drop
+    # A real PostgreSQL 16 in Docker (Testcontainers), migrated by Flyway, so tests run on the production database
+    url: jdbc:tc:postgresql:16-alpine:///suite
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+  flyway:
+    clean-disabled: false
 
 app:
   jwt:

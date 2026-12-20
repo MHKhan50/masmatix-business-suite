@@ -3,8 +3,8 @@ WORKDIR /src
 COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
 COPY src ./src
-# Runs the JUnit tests; the image is only built if they pass.
-RUN mvn -B package
+# Tests need Docker (Testcontainers), so CI runs them before this image is built.
+RUN mvn -B -DskipTests package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
