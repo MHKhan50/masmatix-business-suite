@@ -81,6 +81,14 @@ public class SaleService {
         return saved;
     }
 
+    /** Newest sales first, 50 per page, with their lines loaded for the response. */
+    @Transactional(readOnly = true)
+    public org.springframework.data.domain.Page<Sale> page(int page) {
+        var result = sales.findAllByOrderByIdDesc(org.springframework.data.domain.PageRequest.of(Math.max(page, 0), 50));
+        result.forEach(s -> s.getLines().size());
+        return result;
+    }
+
     @Transactional(readOnly = true)
     public Sale get(Long id) {
         Sale s = sales.findById(id).orElseThrow(() -> new NotFoundException("Sale " + id + " not found"));

@@ -7,7 +7,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -53,7 +52,7 @@ public class SaleController {
 
     @GetMapping("/sales")
     public Page<Sale> list(@RequestParam(defaultValue = "0") int page) {
-        return sales.findAllByOrderByIdDesc(PageRequest.of(Math.max(page, 0), 50));
+        return service.page(page);
     }
 
     @GetMapping("/sales/{id}")

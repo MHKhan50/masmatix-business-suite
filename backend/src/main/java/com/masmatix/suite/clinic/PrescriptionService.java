@@ -89,7 +89,21 @@ public class PrescriptionService {
         return saved;
     }
 
+    /** A patient's prescriptions, or the newest 100, with their items loaded for the response. */
+    @Transactional(readOnly = true)
+    public java.util.List<Prescription> list(Long patientId) {
+        java.util.List<Prescription> result = patientId != null
+                ? prescriptions.findByPatientIdOrderByIdDesc(patientId)
+                : prescriptions.findAllByOrderByIdDesc(org.springframework.data.domain.PageRequest.of(0, 100)).getContent();
+        result.forEach(p -> p.getItems().size());
+        return result;
+    }
+
+    @Transactional(readOnly = true)
     public Prescription get(Long id) {
-        return prescriptions.findById(id).orElseThrow(() -> new NotFoundException("prescription " + id + " not found"));
+        Prescription p = prescriptions.findById(id)
+                .orElseThrow(() -> new NotFoundException("prescription " + id + " not found"));
+        p.getItems().size(); // load the items inside the transaction (open-session-in-view is off)
+        return p;
     }
 }
