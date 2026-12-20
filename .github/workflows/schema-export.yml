@@ -26,6 +26,4 @@ jobs:
             --spring.jpa.properties.jakarta.persistence.schema-generation.scripts.create-target=schema.sql \
             --spring.jpa.properties.hibernate.hbm2ddl.delimiter=";" \
             --spring.jpa.properties.hibernate.format_sql=true || true
-          ls -la schema.sql
-      - uses: actions/upload-artifact@v4
-        with: {name: schema, path: backend/schema.sql}
+          echo '-----BEGIN SCHEMA-----'; cat schema.sql; echo '-----END SCHEMA-----'
