@@ -18,6 +18,8 @@
 
   <properties>
     <java.version>21</java.version>
+    <!-- 1.21.4+ speaks the Docker API version that current Docker engines require -->
+    <testcontainers.version>1.21.4</testcontainers.version>
   </properties>
 
   <dependencies>
